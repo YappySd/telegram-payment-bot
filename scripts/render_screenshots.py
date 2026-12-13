@@ -189,9 +189,7 @@ class Chat:
             if kind == "note":
                 tw = FONTS["small"].getlength(text)
                 x0 = (W - tw) / 2 - 10 * S
-                d.rounded_rectangle(
-                    [x0, y, W - x0, y + 20 * S], radius=10 * S, fill=(120, 140, 110)
-                )
+                d.rounded_rectangle([x0, y, W - x0, y + 20 * S], radius=10 * S, fill=(120, 140, 110))
                 d.text((W / 2, y + 10 * S), text, font=FONTS["small"], fill="white", anchor="mm")
                 y += 26 * S
                 continue
@@ -252,7 +250,8 @@ async def main() -> None:
         return [
             m
             for m in session.requests[before:]
-            if type(m).__name__ in ("SendMessage", "EditMessageText") and getattr(m, "chat_id", 42) in (42, None)
+            if type(m).__name__ in ("SendMessage", "EditMessageText")
+            and getattr(m, "chat_id", 42) in (42, None)
         ]
 
     # 1. Старт и каталог
